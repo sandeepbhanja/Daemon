@@ -11,7 +11,7 @@ from wire.stream import StreamAccumulator, StreamResult, iter_sse_data
 load_dotenv()
 
 class DaemonClient:
-    def __init__(self, api_key: str=None, base_url: str = "https://openrouter.ai/api/v1/chat/completions",model: str = "recursive/flint-v1.0:free", connection_timeout: int = 30, read_timeout: int = 60,transport=None,retry_policy=None, sleep = time.sleep):
+    def __init__(self, api_key: str=None, base_url: str = "https://openrouter.ai/api/v1/chat/completions",model: str = "recursive/flint-v1.0:free", connection_timeout: int = 30, read_timeout: int = 60,transport=None,retry_policy=None, sleep = time.sleep,wire_log=None):
         api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
         if api_key is None:
             raise MissingApiKeyError("API key is required to initialize DaemonClient.")
@@ -23,6 +23,7 @@ class DaemonClient:
         self.http = httpx.Client(timeout=httpx.Timeout(connect=self.connection_timeout, read=self.read_timeout, write=self.read_timeout, pool=10),transport=transport)
         self.retry_policy = retry_policy or RetryPolicy()
         self.sleep = sleep
+        self.wire_log = wire_log
         
     def _stream_once(self ,messages, max_tokens: int = 1024):
         headers = {
@@ -38,6 +39,9 @@ class DaemonClient:
         
         try:
             is_event_done = False
+            started = time.monotonic()
+            if self.wire_log is not None:
+                self.wire_log.request("POST", self.base_url, headers=headers, body=payload)
             with self.http.stream("POST",url=self.base_url,headers=headers,json=payload) as response:
                 status_code = response.status_code
                 
@@ -50,6 +54,8 @@ class DaemonClient:
                     for event in events:
                         if isinstance(event,Done):
                             is_event_done = True
+                        if self.wire_log is not None:
+                            self.wire_log.event(event, time.monotonic() - started)
                         yield event
             
             if not is_event_done:
@@ -81,5 +87,7 @@ class DaemonClient:
                 if attempt >= self.retry_policy.max_retries or e.retryable is False or yielded_any:
                     raise
                 delay = self.retry_policy.compute_delay(attempt, retry_after=e.retry_after)
+                if self.wire_log is not None:
+                    self.wire_log.retry(attempt, e, delay)
                 self.sleep(delay)
                 attempt += 1

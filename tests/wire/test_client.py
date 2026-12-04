@@ -17,7 +17,7 @@ MESSAGES = [{"role": "user", "content": "hi"}]
 
 def make_client(handler, **kwargs):
     return DaemonClient(
-        api_key="test-key", transport=httpx.MockTransport(handler), **kwargs
+        api_key="test-key", transport=httpx.MockTransport(handler),sleep=lambda seconds: None, **kwargs
     )
 
 
