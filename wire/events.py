@@ -1,28 +1,29 @@
-from dataclasses import dataclass
 import json
+from dataclasses import dataclass
 
 from wire.errors import MalformedStreamError
 
+
 @dataclass
-class TextDelta():
+class TextDelta:
     text: str
     
 @dataclass
-class ReasoningDelta():
+class ReasoningDelta:
     text: str    
 
 @dataclass
-class Finish():
+class Finish:
     reason: str
     
 @dataclass
-class Usage():
+class Usage:
     prompt_tokens: int
     completion_tokens: int
     total_tokens: int
     
 @dataclass
-class Done():
+class Done:
     pass
 
 

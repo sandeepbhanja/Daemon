@@ -1,9 +1,17 @@
 import os
 import time
 
-from dotenv import load_dotenv
 import httpx
-from wire.errors import DaemonConnectionError, DaemonError, DaemonTimeoutError, MissingApiKeyError, StreamInterruptedError, error_from_response
+from dotenv import load_dotenv
+
+from wire.errors import (
+    DaemonConnectionError,
+    DaemonError,
+    DaemonTimeoutError,
+    MissingApiKeyError,
+    StreamInterruptedError,
+    error_from_response,
+)
 from wire.events import Done, parse_payload
 from wire.retry import RetryPolicy
 from wire.stream import StreamAccumulator, StreamResult, iter_sse_data
@@ -11,7 +19,7 @@ from wire.stream import StreamAccumulator, StreamResult, iter_sse_data
 load_dotenv()
 
 class DaemonClient:
-    def __init__(self, api_key: str=None, base_url: str = "https://openrouter.ai/api/v1/chat/completions",model: str = "recursive/flint-v1.0:free", connection_timeout: int = 30, read_timeout: int = 60,transport=None,retry_policy=None, sleep = time.sleep,wire_log=None):
+    def __init__(self, api_key: str | None=None, base_url: str = "https://openrouter.ai/api/v1/chat/completions",model: str = "recursive/flint-v1.0:free", connection_timeout: int = 30, read_timeout: int = 60,transport=None,retry_policy=None, sleep = time.sleep,wire_log=None):
         api_key = api_key or os.environ.get("OPENROUTER_API_KEY")
         if api_key is None:
             raise MissingApiKeyError("API key is required to initialize DaemonClient.")

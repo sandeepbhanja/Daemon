@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
-from wire.events import TextDelta,ReasoningDelta,Finish,Usage,Done,parse_payload
+from wire.events import Done, Finish, ReasoningDelta, TextDelta, Usage, parse_payload
+
 
 @dataclass
 class StreamResult:
@@ -24,9 +25,8 @@ class StreamAccumulator:
                 self.text = self.text + event.text
             if isinstance(event,ReasoningDelta):
                 self.reasoning = self.reasoning + event.text
-            if isinstance(event,Finish):
-                if self.finish_reason is None and event.reason:
-                    self.finish_reason = event.reason
+            if isinstance(event,Finish) and self.finish_reason is None and event.reason:
+                self.finish_reason = event.reason
             if isinstance(event,Usage):
                 self.usage = event
             if isinstance(event,Done):

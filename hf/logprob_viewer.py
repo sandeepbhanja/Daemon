@@ -2,13 +2,13 @@ import sys
 
 from client import HuggingFaceClient
 
+
 class LogProbViewer:
     
     HfClient = None
     
     def __init__(self):
         self.HfClient = HuggingFaceClient()
-        pass
     
     def llm_call(self):
         if len(sys.argv) < 1:

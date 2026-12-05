@@ -1,9 +1,17 @@
 import pytest
 
 from wire.errors import (
-    AuthError, BadRequestError, DaemonConnectionError, DaemonError,
-    DaemonTimeoutError, MalformedStreamError, MissingApiKeyError,
-    NotFoundError, RateLimitError, ServerError, StreamInterruptedError,
+    AuthError,
+    BadRequestError,
+    DaemonConnectionError,
+    DaemonError,
+    DaemonTimeoutError,
+    MalformedStreamError,
+    MissingApiKeyError,
+    NotFoundError,
+    RateLimitError,
+    ServerError,
+    StreamInterruptedError,
     error_from_response,
 )
 from wire.events import parse_payload
@@ -24,7 +32,7 @@ from wire.events import parse_payload
     (529, ServerError, True),
 ])
 def test_status_mapping(status, cls, retryable):
-    body = '{"error":{"message":"boom","code":%d}}' % status
+    body = f'{{"error":{{"message":"boom","code":{status}}}}}'
     err = error_from_response(status, body)
     assert type(err) is cls
     assert err.retryable is retryable

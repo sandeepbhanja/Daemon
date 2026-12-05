@@ -6,8 +6,14 @@ import pytest
 
 from wire.client import DaemonClient
 from wire.errors import (
-    AuthError, DaemonConnectionError, DaemonTimeoutError, MalformedStreamError,
-    MissingApiKeyError, RateLimitError, ServerError, StreamInterruptedError,
+    AuthError,
+    DaemonConnectionError,
+    DaemonTimeoutError,
+    MalformedStreamError,
+    MissingApiKeyError,
+    RateLimitError,
+    ServerError,
+    StreamInterruptedError,
 )
 from wire.events import Done, TextDelta
 

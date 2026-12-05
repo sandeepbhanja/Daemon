@@ -1,0 +1,3 @@
+[lint]
+# Repo root is itself the "Daemon" package, so the directory name cannot be changed.
+extend-ignore = ["N999"]

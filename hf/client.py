@@ -1,8 +1,10 @@
-from openai import OpenAI
 import dotenv
+from openai import OpenAI
 
 from wire import stream
-class HuggingFaceClient():
+
+
+class HuggingFaceClient:
     client = None
     
     def __init__(self, api_key=None, **kwargs):

@@ -155,7 +155,7 @@ def test_interrupted_before_any_event_is_retried():
         calls["n"] += 1
         return sse_response(b"")
 
-    client, sleeps = make_client(handler, retry_policy=RetryPolicy(max_retries=2))
+    client, _sleeps = make_client(handler, retry_policy=RetryPolicy(max_retries=2))
     with pytest.raises(StreamInterruptedError):
         list(client.stream_events(MESSAGES))
     assert calls["n"] == 3
