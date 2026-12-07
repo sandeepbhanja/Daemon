@@ -64,6 +64,21 @@ def test_error_field_as_plain_string():
     assert "bad input" in str(err)
 
 
+def test_message_taken_from_choices_when_no_error_key():
+    body = '{"choices":[{"message":"content filtered"}]}'
+    err = error_from_response(400, body)
+    assert type(err) is BadRequestError
+    assert "content filtered" in str(err)
+
+
+def test_non_error_status_maps_to_generic_daemon_error():
+    err = error_from_response(302, '{"error":{"message":"moved"}}')
+    assert type(err) is DaemonError
+    assert err.status_code == 302
+    assert err.retryable is False
+    assert "moved" in str(err)
+
+
 def test_error_dict_without_message_has_a_message():
     err = error_from_response(400, '{"error":{"code":400}}')
     assert type(err) is BadRequestError
