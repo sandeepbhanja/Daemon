@@ -7,4 +7,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello from $(uname -a)"
+      - run: ls -la
+      - uses: actions/checkout@v7
+      - run: ls -la
