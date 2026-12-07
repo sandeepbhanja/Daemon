@@ -1,7 +1,7 @@
 # Runtime
-httpx
-python-dotenv
-openai
+httpx==0.29.0
+openai==3.65.0
+python-dotenv==1.2.4
 
 # Test
-pytest
+pytest==9.2.0
