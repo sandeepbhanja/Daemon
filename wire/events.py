@@ -27,11 +27,14 @@ class Done:
     pass
 
 
-def parse_payload(payload:str):
+Event = TextDelta | ReasoningDelta | Finish | Usage | Done
+
+
+def parse_payload(payload: str) -> list[Event]:
     if payload == '[DONE]':
         return [Done()]
     else:
-        events = []
+        events: list[Event] = []
         try:
             line_json = json.loads(payload)
         except json.JSONDecodeError:

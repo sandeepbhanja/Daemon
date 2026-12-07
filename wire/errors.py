@@ -1,4 +1,6 @@
 import json
+from collections.abc import Mapping
+from typing import Any
 
 
 class DaemonError(Exception):
@@ -61,28 +63,28 @@ class MalformedStreamError(DaemonError):
         super().__init__(message, status_code=status_code, retry_after=retry_after, retryable=False)  # Malformed Stream
         
 
-def error_from_response(status_code,body,headers=None):
-    
-    
-        error = None
-        message = None
-    
+def error_from_response(status_code: int, body: Any, headers: Mapping[str, str] | None = None) -> DaemonError:
+
+
+        error: Any = None
+        message: str | None = None
+
         try:
             body = json.loads(body) if isinstance(body, str) else body
-                
+
         except json.JSONDecodeError:
             if status_code >=500 and status_code < 600:
                 return ServerError(body[:200], status_code=status_code, retry_after=None)
-            
+
             error = {"message": body[:200]} if isinstance(body, str) else {"message": "An unknown error occurred."}
 
-        retry_after = None
+        retry_after: int | None = None
 
         if headers is not None:
             for header in headers:
                 if header.lower() == "retry-after":
-                    retry_after = headers.get(header)
-                    retry_after = int(retry_after) if retry_after.isdigit() else None
+                    raw_retry_after = headers.get(header)
+                    retry_after = int(raw_retry_after) if raw_retry_after is not None and raw_retry_after.isdigit() else None
                     break
         
         if isinstance(body, dict):
@@ -115,5 +117,5 @@ def error_from_response(status_code,body,headers=None):
                 return BadRequestError(message, status_code=status_code, retry_after=None)
             case status_code if 500 <= status_code < 600:
                 return ServerError(message, status_code=status_code, retry_after=None)
-            case status_code if status_code < 400 or status_code >= 600:
+            case _:
                 return DaemonError(message, status_code=status_code, retry_after=None)
