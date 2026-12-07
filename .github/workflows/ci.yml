@@ -15,4 +15,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: mypy
       - run: ruff check .
-      - run: python -m pytest tests -q --cov=wire --cov-fail-under=95
+      - run: python -m pytest tests -q --cov=wire --cov-report=term-missing --cov-report=xml --cov-fail-under=95
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage.xml
