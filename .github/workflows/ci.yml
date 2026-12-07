@@ -12,5 +12,6 @@ jobs:
         with:
           python-version: 3.14
       - run: pip install -r requirements.txt
+      - run: mypy
       - run: ruff check .
       - run: python -m pytest tests -q
