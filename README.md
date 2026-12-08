@@ -1,3 +1,4 @@
+[![CI](https://github.com/sandeepbhanja/Daemon/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/sandeepbhanja/Daemon/actions/workflows/ci.yml)
 # Daemon
 
 A small streaming client for OpenRouter chat completions, with a command-line
@@ -43,6 +44,12 @@ OPENROUTER_API_KEY=your-key
 ```
 
 `.env` is git-ignored. Never commit it or paste your key into source files.
+
+Optionally, install the git hooks so commits are checked before they are made:
+
+```
+pre-commit install --hook-type pre-commit --hook-type commit-msg
+```
 
 ## Command line
 
@@ -139,3 +146,24 @@ From the project root:
 ```
 pytest
 ```
+
+To match CI, which also measures coverage of the `wire` package and fails below 95%:
+
+```
+python -m pytest tests -q --cov=wire --cov-report=term-missing --cov-fail-under=95
+```
+
+## Checks and contributing
+
+CI (`.github/workflows/ci.yml`) runs on pushes to `master` and on pull requests,
+on Python 3.13 and 3.14. It runs:
+
+- `mypy`: strict type checking of the `wire` package (configured in `mypy.ini`).
+- `ruff check .`: linting (configured in `ruff.toml`).
+- The pytest suite with a 95% coverage gate on `wire`.
+
+The pre-commit hooks run `ruff`, a YAML check, and `commitizen`, which requires
+commit messages to follow the Conventional Commits format, for example
+`fix: retry on stream interruption` or `docs: update README`.
+
+Before opening a pull request, run `mypy`, `ruff check .`, and `pytest` locally.
