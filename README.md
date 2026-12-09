@@ -6,7 +6,8 @@ interface and a log-prob viewer.
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11 or newer
+- [uv](https://docs.astral.sh/uv/)
 - An [OpenRouter](https://openrouter.ai) API key
 
 ## Project layout
@@ -17,25 +18,17 @@ interface and a log-prob viewer.
 | `wire/` | `DaemonClient`: SSE streaming, event parsing, retries, typed errors, and optional wire logging. |
 | `hf/` | `HuggingFaceClient` (OpenAI SDK pointed at OpenRouter) and `LogProbViewer`. |
 | `tests/wire/` | pytest suite for the wire layer. |
-| `requirements.txt` | Runtime and test dependencies. |
+| `pyproject.toml`, `uv.lock` | Dependencies (runtime and a `dev` group for tests and linting) and the locked versions. |
 
 ## Setup
 
-Windows:
-
 ```
-python -m venv .venv
-.venv\Scripts\activate
-pip install -r requirements.txt
+uv sync
 ```
 
-macOS / Linux:
-
-```
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+This creates `.venv` and installs the locked runtime and dev dependencies. Run
+commands with `uv run` (for example `uv run python -m ...`), or activate `.venv`
+yourself.
 
 Create a `.env` file in the project root:
 
@@ -144,13 +137,13 @@ full response to `logprob_output.json` in the current directory.
 From the project root:
 
 ```
-pytest
+uv run pytest
 ```
 
 To match CI, which also measures coverage of the `wire` package and fails below 95%:
 
 ```
-python -m pytest tests -q --cov=wire --cov-report=term-missing --cov-fail-under=95
+uv run pytest tests -q --cov=wire --cov-report=term-missing --cov-fail-under=95
 ```
 
 ## Checks and contributing
@@ -166,4 +159,6 @@ The pre-commit hooks run `ruff`, a YAML check, and `commitizen`, which requires
 commit messages to follow the Conventional Commits format, for example
 `fix: retry on stream interruption` or `docs: update README`.
 
-Before opening a pull request, run `mypy`, `ruff check .`, and `pytest` locally.
+Before opening a pull request, run `uv run mypy`, `uv run ruff check .`, and `uv run pytest` locally.
+To change dependencies, use `uv add` / `uv remove` (add `--dev` for the dev group)
+and commit the updated `uv.lock`.
