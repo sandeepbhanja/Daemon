@@ -1,0 +1,32 @@
+[project]
+name = "daemon"
+version = "0.1.0"
+description = "A small streaming client for OpenRouter chat completions, with a CLI and a log-prob viewer."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.29.0",
+    "openai>=3.65.0",
+    "python-dotenv>=1.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.18.0",
+    "jsonschema>=4.26.0",
+    "mypy>=2.4.1",
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
+]
+
+[tool.uv]
+# The repo root is itself the "Daemon" package, so there is nothing to build or
+# install. uv only manages the environment and lockfile.
+package = false
+
+[tool.pytest.ini_options]
+# Tests import `wire` from the repo root, which is not an installed package.
+pythonpath = ["."]
+testpaths = ["tests"]
