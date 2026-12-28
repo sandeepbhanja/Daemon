@@ -81,3 +81,6 @@ class ToolRegistry:
             return self.tool_registry[name]
 
         return None
+
+    def names(self) -> dict[str, Tool]:
+        return self.tool_registry

@@ -93,3 +93,14 @@ def test_registries_do_not_share_tools() -> None:
     first.tool(add)
 
     assert ToolRegistry().get("add") is None
+
+
+def test_names_lists_registered_tools_in_order() -> None:
+    registry = ToolRegistry()
+    registry.tool(add)
+
+    @registry.tool
+    def noop() -> None:
+        """Do nothing."""
+
+    assert list(registry.names()) == ["add", "noop"]
