@@ -3,6 +3,7 @@ from typing import get_type_hints
 
 from pydantic import BaseModel, ConfigDict, create_model
 
+
 def build_model(fn) -> type[BaseModel]:
     """Build a Pydantic model that describes a function's parameters.
 
