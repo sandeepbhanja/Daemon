@@ -7,6 +7,17 @@ from tools.validate import ToolCall, ToolResult, validate
 
 
 def execute(registry: ToolRegistry, call: ToolCall) -> ToolResult:
+    """Validate a tool call, run the tool and wrap what happens in a result.
+
+    Args:
+        registry: The tools that may be called.
+        call: The requested tool name and its arguments as a JSON string.
+
+    Returns:
+        On success, the tool's return value as text, JSON-encoded unless it is
+        already a string. On failure, the validation result, or an
+        ``execution_error`` if the tool raised or its value cannot be encoded.
+    """
     tool_result: BaseModel | ToolResult = validate(registry, call)
 
     if isinstance(tool_result, ToolResult):

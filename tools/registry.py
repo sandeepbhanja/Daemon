@@ -83,4 +83,5 @@ class ToolRegistry:
         return None
 
     def names(self) -> dict[str, Tool]:
+        """Return the registered tools keyed by name, in registration order."""
         return self.tool_registry

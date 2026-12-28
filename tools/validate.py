@@ -7,6 +7,8 @@ from tools.registry import ToolRegistry
 
 @dataclass
 class ToolCall:
+    """A request to run a tool, with its arguments as a JSON string."""
+
     id: str
     name: str
     raw_argument: str
@@ -14,6 +16,8 @@ class ToolCall:
 
 @dataclass
 class ToolResult:
+    """The outcome of a tool call. ``error_kind`` is None on success."""
+
     call_id: str
     ok: bool
     content: str
@@ -21,6 +25,17 @@ class ToolResult:
 
 
 def validate(registry: ToolRegistry, call: ToolCall) -> BaseModel | ToolResult:
+    """Check a tool call before running it.
+
+    Args:
+        registry: The tools that may be called.
+        call: The requested tool name and its arguments as a JSON string.
+
+    Returns:
+        The arguments as an instance of the tool's model if they are valid.
+        Otherwise a failed ``ToolResult`` whose ``error_kind`` is
+        ``unknown_tool``, ``bad_json`` or ``invalid_arguments``.
+    """
     list_of_existing_tools = ", ".join(registry.names())
     tool_name = call.name
     tool = registry.get(tool_name)
