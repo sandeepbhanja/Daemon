@@ -31,5 +31,10 @@ def build_model(fn: Callable[..., Any]) -> type[BaseModel]:
     for name, param in sig.parameters.items():
         if name not in hints:
             raise TypeError(f"error function name {fn.__name__} for the params {name}")
-        fields[name] = (hints[name], param.default if param.default is not param.empty else ...)
-    return create_model(fn.__name__,__config__=ConfigDict(strict=True,extra="forbid"),**fields)
+        fields[name] = (
+            hints[name],
+            param.default if param.default is not param.empty else ...,
+        )
+    return create_model(
+        fn.__name__, __config__=ConfigDict(strict=True, extra="forbid"), **fields
+    )
