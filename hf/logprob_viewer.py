@@ -1,16 +1,14 @@
 import sys
 
-from client import HuggingFaceClient
+from hf.client import HuggingFaceClient
 
 
 class LogProbViewer:
     
-    HfClient = None
-    
-    def __init__(self):
+    def __init__(self) -> None:
         self.HfClient = HuggingFaceClient()
     
-    def llm_call(self):
+    def llm_call(self) -> None:
         if len(sys.argv) < 1:
             print("Usage: python logprob_viewer.py <input_text>")
             sys.exit(1)

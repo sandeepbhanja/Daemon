@@ -1,13 +1,10 @@
+
 import dotenv
 from openai import OpenAI
 
-from wire import stream
-
 
 class HuggingFaceClient:
-    client = None
-    
-    def __init__(self, api_key=None, **kwargs):
+    def __init__(self, api_key: str | None = None) -> None:
         
         self.api_key = api_key
         
@@ -16,16 +13,13 @@ class HuggingFaceClient:
         
         self.client = OpenAI(api_key=self.api_key, base_url="https://openrouter.ai/api/v1") 
         
-    def hf_inference(self, input, **kwargs):
+    def hf_inference(self, input: str) -> None:
         """
         Perform inference using a Hugging Face model.
 
         Args:
-            input (dict): The input data for the model.
-            **kwargs: Additional keyword arguments to pass to the request.
-
-        Returns:
-            dict: The response from the Hugging Face API.
+            input: The prompt to send. The response is written to
+                logprob_output.json.
         """
         print(f"Input: {input}")
         completion = self.client.chat.completions.create(
@@ -36,12 +30,8 @@ class HuggingFaceClient:
         )
         with open("logprob_output.json", "w",encoding="utf-8") as f:
             f.write(completion.json())
-            
-    def http_stream(self,input):
-        stream.http_call(self.api_key,input)
-            
-    
- 
+
+
 if __name__ == "__main__":
     client = HuggingFaceClient()
-    client.http_stream("Hello World")
+    client.hf_inference("Hello World")

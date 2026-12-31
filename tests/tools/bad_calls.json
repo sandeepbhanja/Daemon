@@ -1,0 +1,387 @@
+[
+  {
+    "request": "Read the file wire/client.py.",
+    "name": "open_file",
+    "raw_arguments": "{\"path\": \"wire/client.py\"}",
+    "expected_error": "unknown_tool",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "wire/client.py"
+      }
+    }
+  },
+  {
+    "request": "Show me the first 20 lines of README.md.",
+    "name": "cat",
+    "raw_arguments": "{\"path\": \"README.md\", \"max_lines\": 20}",
+    "expected_error": "unknown_tool",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "README.md",
+        "max_lines": 20
+      }
+    }
+  },
+  {
+    "request": "Search my notes for 'retry policy', most relevant first.",
+    "name": "find_notes",
+    "raw_arguments": "{\"query\": \"retry policy\", \"sort\": \"relevance\"}",
+    "expected_error": "unknown_tool",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "retry policy",
+        "sort": "relevance"
+      }
+    }
+  },
+  {
+    "request": "Set a 10 minute timer called tea.",
+    "name": "start_timer",
+    "raw_arguments": "{\"minutes\": 10, \"label\": \"tea\"}",
+    "expected_error": "unknown_tool",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 10,
+        "label": "tea"
+      }
+    }
+  },
+  {
+    "request": "Read pyproject.toml.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \"pyproject.toml\"",
+    "expected_error": "bad_json",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "pyproject.toml"
+      }
+    }
+  },
+  {
+    "request": "Read the first 50 lines of cli.py.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \"cli.py\", \"max_lines\": 50,}",
+    "expected_error": "bad_json",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "cli.py",
+        "max_lines": 50
+      }
+    }
+  },
+  {
+    "request": "Find my notes about backoff, newest first.",
+    "name": "search_notes",
+    "raw_arguments": "{'query': 'backoff', 'sort': 'date'}",
+    "expected_error": "bad_json",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "backoff",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Set a 25 minute timer labelled focus.",
+    "name": "set_timer",
+    "raw_arguments": "{minutes: 25, label: \"focus\"}",
+    "expected_error": "bad_json",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 25,
+        "label": "focus"
+      }
+    }
+  },
+  {
+    "request": "Open tools/schema.py.",
+    "name": "read_file",
+    "raw_arguments": "```json\n{\"path\": \"tools/schema.py\"}\n```",
+    "expected_error": "bad_json",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "tools/schema.py"
+      }
+    }
+  },
+  {
+    "request": "Show me 30 lines of wire/errors.py.",
+    "name": "read_file",
+    "raw_arguments": "{\"max_lines\": 30}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "wire/errors.py",
+        "max_lines": 30
+      }
+    }
+  },
+  {
+    "request": "Search my notes for 'timeouts', sorted by date.",
+    "name": "search_notes",
+    "raw_arguments": "{\"sort\": \"date\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "timeouts",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Look up 'SSE parser' in my notes, best matches first.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"SSE parser\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "SSE parser",
+        "sort": "relevance"
+      }
+    }
+  },
+  {
+    "request": "Start a 15 minute timer for the laundry. Label it laundry.",
+    "name": "set_timer",
+    "raw_arguments": "{\"label\": \"laundry\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 15,
+        "label": "laundry"
+      }
+    }
+  },
+  {
+    "request": "Set a timer for 45 minutes and call it review.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": 45}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 45,
+        "label": "review"
+      }
+    }
+  },
+  {
+    "request": "Read 200 lines of wire/stream.py.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \"wire/stream.py\", \"max_lines\": \"200\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "wire/stream.py",
+        "max_lines": 200
+      }
+    }
+  },
+  {
+    "request": "Read wire/events.py.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": [\"wire/events.py\"]}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "wire/events.py"
+      }
+    }
+  },
+  {
+    "request": "Search notes for the number 429, newest first.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": 429, \"sort\": \"date\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "429",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Set a timer for five minutes called eggs.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": \"five\", \"label\": \"eggs\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 5,
+        "label": "eggs"
+      }
+    }
+  },
+  {
+    "request": "Set a 60 minute timer labelled 1.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": 60, \"label\": 1}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 60,
+        "label": "1"
+      }
+    }
+  },
+  {
+    "request": "Search my notes for 'pydantic', newest first.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"pydantic\", \"sort\": \"newest\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "pydantic",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Find notes on mypy, most relevant first.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"mypy\", \"sort\": \"best\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "mypy",
+        "sort": "relevance"
+      }
+    }
+  },
+  {
+    "request": "Search for 'CI pipeline' in my notes, ordered by date.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"CI pipeline\", \"sort\": \"Date\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "CI pipeline",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Look for notes about ruff, ranked by how well they match.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"ruff\", \"sort\": \"score\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "ruff",
+        "sort": "relevance"
+      }
+    }
+  },
+  {
+    "request": "Read the first 500 lines of wire/client.py.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \"wire/client.py\", \"max_lines\": 5000}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "wire/client.py",
+        "max_lines": 500
+      }
+    }
+  },
+  {
+    "request": "Set a 5 minute timer called stretch.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": 300, \"label\": \"stretch\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 5,
+        "label": "stretch"
+      }
+    }
+  },
+  {
+    "request": "Set a timer for 1 minute labelled breathe.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": 0, \"label\": \"breathe\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 1,
+        "label": "breathe"
+      }
+    }
+  },
+  {
+    "request": "Read uv.lock.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \"uv.lock\", \"encoding\": \"utf-8\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": "uv.lock"
+      }
+    }
+  },
+  {
+    "request": "Read the first 10 lines of .gitignore.",
+    "name": "read_file",
+    "raw_arguments": "{\"path\": \".gitignore\", \"max_lines\": 10, \"start_line\": 1}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "read_file",
+      "arguments": {
+        "path": ".gitignore",
+        "max_lines": 10
+      }
+    }
+  },
+  {
+    "request": "Search my notes for 'hooks', newest first.",
+    "name": "search_notes",
+    "raw_arguments": "{\"query\": \"hooks\", \"sort\": \"date\", \"limit\": 5}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "search_notes",
+      "arguments": {
+        "query": "hooks",
+        "sort": "date"
+      }
+    }
+  },
+  {
+    "request": "Set a 20 minute timer called walk.",
+    "name": "set_timer",
+    "raw_arguments": "{\"minutes\": 20, \"label\": \"walk\", \"sound\": \"bell\"}",
+    "expected_error": "invalid_arguments",
+    "expected": {
+      "name": "set_timer",
+      "arguments": {
+        "minutes": 20,
+        "label": "walk"
+      }
+    }
+  }
+]

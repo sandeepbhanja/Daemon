@@ -85,3 +85,26 @@ class ToolRegistry:
     def names(self) -> dict[str, Tool]:
         """Return the registered tools keyed by name, in registration order."""
         return self.tool_registry
+
+    def specs(self) -> list[dict[str, Any]]:
+        """Describe every tool in the chat completions ``tools`` format.
+
+        Returns:
+            One ``function`` entry per tool, in registration order. Its
+            ``parameters`` is the JSON schema of the tool's model.
+        """
+        specs: list[dict[str, Any]] = []
+
+        for key, value in self.tool_registry.items():
+            specs.append(
+                {
+                    "type": "function",
+                    "function": {
+                        "name": key,
+                        "description": value.description,
+                        "parameters": value.model.model_json_schema(),
+                    },
+                }
+            )
+
+        return specs

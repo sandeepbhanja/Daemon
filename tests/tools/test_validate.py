@@ -44,7 +44,7 @@ def test_unknown_tool_lists_the_valid_names() -> None:
     result = failure("missing", "{}")
 
     assert result.error_kind == "unknown_tool"
-    assert "add, total" in result.content
+    assert result.content == "No tool with this name. Valid tools: add, total"
 
 
 def test_broken_json_is_reported_as_bad_json() -> None:
@@ -58,15 +58,16 @@ def test_every_invalid_argument_is_listed() -> None:
     result = failure("add", '{"a": "2", "c": 3}')
 
     assert result.error_kind == "invalid_arguments"
-    assert "a : " in result.content
-    assert "c : " in result.content
+    assert result.content == (
+        "a : Input should be a valid integer\nc : Extra inputs are not permitted\n"
+    )
 
 
 def test_error_inside_a_list_names_the_position() -> None:
     result = failure("total", '{"values": [1, "x"]}')
 
     assert result.error_kind == "invalid_arguments"
-    assert "values.1 : " in result.content
+    assert result.content == "values.1 : Input should be a valid integer\n"
 
 
 def test_non_object_arguments_are_rejected() -> None:

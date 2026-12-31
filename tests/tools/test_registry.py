@@ -104,3 +104,32 @@ def test_names_lists_registered_tools_in_order() -> None:
         """Do nothing."""
 
     assert list(registry.names()) == ["add", "noop"]
+
+
+def test_specs_describes_each_tool() -> None:
+    registry = ToolRegistry()
+    registry.tool(add)
+
+    assert registry.specs() == [
+        {
+            "type": "function",
+            "function": {
+                "name": "add",
+                "description": "Add two numbers.",
+                "parameters": {
+                    "additionalProperties": False,
+                    "properties": {
+                        "a": {"title": "A", "type": "integer"},
+                        "b": {"title": "B", "type": "integer"},
+                    },
+                    "required": ["a", "b"],
+                    "title": "add",
+                    "type": "object",
+                },
+            },
+        }
+    ]
+
+
+def test_specs_of_empty_registry_is_empty() -> None:
+    assert ToolRegistry().specs() == []

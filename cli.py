@@ -1,5 +1,6 @@
 import argparse
 import sys
+from typing import Any
 
 from wire.client import DaemonClient
 from wire.errors import DaemonError
@@ -7,7 +8,7 @@ from wire.events import Finish, TextDelta, Usage
 from wire.wirelog import WireLog
 
 
-def build_parser():
+def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="daemon")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -17,14 +18,14 @@ def build_parser():
     return parser
 
 
-def run_chat(args):
-    def log_line(line):
+def run_chat(args: argparse.Namespace) -> int:
+    def log_line(line: str) -> None:
         print(line, file=sys.stderr, flush=True)
 
     client = DaemonClient(wire_log=WireLog(write=log_line)) if args.wire else DaemonClient()
     finish_reason = None
     usage = None
-    messages = [{"role": "user", "content": args.prompt}]
+    messages: list[dict[str, Any]] = [{"role": "user", "content": args.prompt}]
     for event in client.stream_events(messages):
         if isinstance(event, TextDelta):
             print(event.text, end="", flush=True)
@@ -41,7 +42,7 @@ def run_chat(args):
     return 0
 
 
-def main(argv=None):
+def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     try:
         if args.command == "chat":
